@@ -8,6 +8,23 @@
       content="SaturnSplit: cross-border USDC invoicing with atomic Stellar splits and tamper-proof MEMO_HASH receipts."
     />
     <title>SaturnSplit — Stellar Auto-Split Invoicing & Verification</title>
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("saturnsplit-theme");
+          var theme =
+            stored === "light" || stored === "dark"
+              ? stored
+              : window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light";
+          document.documentElement.setAttribute("data-theme", theme);
+          document.documentElement.style.colorScheme = theme;
+          document.documentElement.style.background = theme === "dark" ? "#0b1220" : "#f8fafc";
+          document.documentElement.style.color = theme === "dark" ? "#f8fafc" : "#0f172a";
+        } catch (e) {}
+      })();
+    </script>
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />

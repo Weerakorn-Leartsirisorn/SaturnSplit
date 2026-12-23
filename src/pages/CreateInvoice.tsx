@@ -5,6 +5,7 @@ import MemoHashBadge from "../components/MemoHashBadge";
 import QrCode from "../components/QrCode";
 import SplitBar, { segmentsFromSplits } from "../components/SplitBar";
 import { formatAmount, formatDate, nextInvoiceNumber, splitColor, truncateKey } from "../format";
+import { rangeFillCss } from "../range";
 import { hashCanonicalInvoice } from "../../shared/canonical";
 import { allocateSplits } from "../../shared/splits";
 import { lineItemAmount, sumAmounts } from "../../shared/amounts";
@@ -309,7 +310,7 @@ export default function CreateInvoice() {
                   style={{
                     accentColor: splitColor(index),
                     ["--range-color" as string]: splitColor(index),
-                    ["--range-pct" as string]: `${Number(split.percent) || 0}%`,
+                    ["--range-fill" as string]: rangeFillCss(Number(split.percent) || 0),
                   }}
                   onChange={(e) => setSplits((rows) => rows.map((row, i) => i === index ? { ...row, percent: e.target.value } : row))}
                 />
