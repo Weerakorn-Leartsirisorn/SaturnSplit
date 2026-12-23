@@ -1,5 +1,5 @@
-import { parseAmountToStroops, parsePercentToBps, formatStroops, formatPercentFromBps } from "./amounts";
-import type { CanonicalSplit, SplitInput } from "./types";
+import { parseAmountToStroops, parsePercentToBps, formatStroops, formatPercentFromBps } from "./amounts.js";
+import type { CanonicalSplit, SplitInput } from "./types.js";
 
 const BPS_TOTAL = 1_000_000; // 100% with 4 decimal places
 

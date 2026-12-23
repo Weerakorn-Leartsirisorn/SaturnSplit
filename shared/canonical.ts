@@ -1,5 +1,5 @@
-import { CANONICAL_VERSION } from "./constants";
-import type { CanonicalInvoice } from "./types";
+import { CANONICAL_VERSION } from "./constants.js";
+import type { CanonicalInvoice } from "./types.js";
 
 function sortValue(value: unknown): unknown {
   if (Array.isArray(value)) {

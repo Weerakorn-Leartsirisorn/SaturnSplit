@@ -1,12 +1,12 @@
-import { canonicalizeInvoice, parseReceiptJson, sha256Hex } from "./canonical";
+import { canonicalizeInvoice, parseReceiptJson, sha256Hex } from "./canonical.js";
 import {
   fetchHorizonOperations,
   fetchHorizonTransaction,
   memoHexFromTransaction,
   paymentOpsFromHorizon,
-} from "./horizon";
-import { normalizeAmount } from "./amounts";
-import type { CanonicalInvoice, VerifyResult } from "./types";
+} from "./horizon.js";
+import { normalizeAmount } from "./amounts.js";
+import type { CanonicalInvoice, VerifyResult } from "./types.js";
 
 function emptyResult(txHash: string, status: VerifyResult["status"], message: string): VerifyResult {
   return {

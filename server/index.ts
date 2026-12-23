@@ -2,8 +2,8 @@ import { serve } from "@hono/node-server";
 import { serveStatic } from "@hono/node-server/serve-static";
 import { readFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
-import app from "./app";
-import { startWatcher } from "./reconcile";
+import app from "./app.js";
+import { startWatcher } from "./reconcile.js";
 
 const port = Number(process.env.PORT ?? (process.env.NODE_ENV === "production" ? 4173 : 8787));
 const distReady = existsSync("dist/index.html");

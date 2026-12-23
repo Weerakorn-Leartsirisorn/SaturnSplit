@@ -1,4 +1,4 @@
-import { STROOPS_PER_UNIT } from "./constants";
+import { STROOPS_PER_UNIT } from "./constants.js";
 
 const AMOUNT_RE = /^(?:0|[1-9]\d*)(?:\.\d{1,7})?$/;
 const PERCENT_RE = /^(?:0|[1-9]\d*)(?:\.\d{1,4})?$/;

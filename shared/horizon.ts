@@ -1,6 +1,6 @@
-import { HORIZON_URL } from "./constants";
-import { base64ToHex } from "./canonical";
-import type { HorizonPaymentOp } from "./types";
+import { HORIZON_URL } from "./constants.js";
+import { base64ToHex } from "./canonical.js";
+import type { HorizonPaymentOp } from "./types.js";
 
 export interface HorizonTransaction {
   hash: string;

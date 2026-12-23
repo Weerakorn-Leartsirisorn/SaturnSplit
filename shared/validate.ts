@@ -1,9 +1,9 @@
 import { StrKey } from "@stellar/stellar-sdk";
-import { MAX_LINE_ITEMS, MAX_SPLITS, USDC_ISSUER } from "./constants";
-import { lineItemAmount, normalizeAmount, sumAmounts } from "./amounts";
-import { allocateSplits } from "./splits";
-import type { AssetCode, CanonicalInvoice, LineItemInput, SplitInput } from "./types";
-import { CANONICAL_VERSION } from "./constants";
+import { MAX_LINE_ITEMS, MAX_SPLITS, USDC_ISSUER } from "./constants.js";
+import { lineItemAmount, normalizeAmount, sumAmounts } from "./amounts.js";
+import { allocateSplits } from "./splits.js";
+import type { AssetCode, CanonicalInvoice, LineItemInput, SplitInput } from "./types.js";
+import { CANONICAL_VERSION } from "./constants.js";
 
 export function isStellarAddress(value: string): boolean {
   return StrKey.isValidEd25519PublicKey(value.trim());
