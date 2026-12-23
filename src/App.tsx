@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
+import BrandLogo from "./components/BrandLogo";
 import Navbar from "./components/Navbar";
 import Dashboard from "./pages/Dashboard";
 import CreateInvoice from "./pages/CreateInvoice";
@@ -43,7 +44,7 @@ export default function App() {
         <Route path="/verify" element={<Verify />} />
       </Routes>
       <footer className="site-footer">
-        <img className="footer-wordmark" src="/assets/saturnsplit-wordmark-dark.svg" alt="SaturnSplit" />
+        <BrandLogo className="footer-wordmark" variant="dark" />
         <span>Stellar Testnet auto-split invoicing and MEMO_HASH verification</span>
       </footer>
     </>

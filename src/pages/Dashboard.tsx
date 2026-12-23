@@ -248,9 +248,9 @@ export default function Dashboard() {
         <div className="table-footer">
           <div className="split-palette">
             <span>Split palette:</span>
-            <span><i style={{ background: "#4F46E5" }} />Freelancer</span>
-            <span><i style={{ background: "#0D9488" }} />Subcontractor</span>
-            <span><i style={{ background: "#D97706" }} />Tax Reserve</span>
+            <span><i style={{ background: "var(--split-1)" }} />Freelancer</span>
+            <span><i style={{ background: "var(--split-2)" }} />Subcontractor</span>
+            <span><i style={{ background: "var(--split-3)" }} />Tax Reserve</span>
           </div>
           <span>Synced with Stellar Horizon Testnet</span>
         </div>

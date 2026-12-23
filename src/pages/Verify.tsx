@@ -202,7 +202,7 @@ export default function Verify() {
             <div className={`hash-box ${verified ? "" : "mismatch"}`}>
               <div className="card-head">
                 <span className="eyebrow">Computed Receipt SHA-256</span>
-                <span className={`mini-pill ${verified ? "green" : ""}`} style={verified ? undefined : { background: "#fef2f2", color: "#dc2626" }}>
+                <span className={`mini-pill ${verified ? "green" : "red"}`}>
                   {verified ? "EXACT MATCH ✓" : "MISMATCH ✕"}
                 </span>
               </div>
@@ -218,7 +218,7 @@ export default function Verify() {
           <div className="card-head">
             <h2>Editable Receipt JSON</h2>
             {tampered ? (
-              <span className="mini-pill" style={{ background: "#fef2f2", color: "#dc2626" }}>1 cent edited (+0.01)</span>
+              <span className="mini-pill red">1 cent edited (+0.01)</span>
             ) : (
               <button className="btn-text" type="button" onClick={editOneCent}>Edit 1¢ to test tamper detection</button>
             )}
