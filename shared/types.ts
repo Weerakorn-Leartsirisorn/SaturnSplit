@@ -62,6 +62,7 @@ export interface InvoiceRecord {
   ledger: number | null;
   paidAt: string | null;
   createdAt: string;
+  dueDate: string;
 }
 
 export interface HorizonPaymentOp {

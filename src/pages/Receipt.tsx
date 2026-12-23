@@ -4,7 +4,7 @@ import { getInvoice, getReceipt } from "../api";
 import MemoHashBadge from "../components/MemoHashBadge";
 import SplitBar, { segmentsFromSplits } from "../components/SplitBar";
 import TxHashLink from "../components/TxHashLink";
-import { formatAmount } from "../format";
+import { formatAmount, formatDate } from "../format";
 import type { InvoiceRecord } from "../../shared/types";
 
 export default function Receipt() {
@@ -42,7 +42,7 @@ export default function Receipt() {
       <div className="page-header">
         <div>
           <h1>Verifiable receipt</h1>
-          <p className="subtitle">{invoice.clientName} · {formatAmount(invoice.total, invoice.assetCode)}</p>
+          <p className="subtitle">{invoice.clientName} · {formatAmount(invoice.total, invoice.assetCode)} · Due {formatDate(invoice.dueDate)}</p>
         </div>
       </div>
       <section className="card stack">

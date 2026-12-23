@@ -4,6 +4,7 @@ import { createDemoWallets, createInvoice, listInvoices } from "../api";
 import MemoHashBadge from "../components/MemoHashBadge";
 import QrCode from "../components/QrCode";
 import SplitBar, { segmentsFromSplits } from "../components/SplitBar";
+import { DEFAULT_DUE_DATE } from "../../shared/dates";
 import { formatAmount, formatDate, nextInvoiceNumber, splitColor, truncateKey } from "../format";
 import { rangeFillCss } from "../range";
 import { hashCanonicalInvoice } from "../../shared/canonical";
@@ -20,7 +21,7 @@ export default function CreateInvoice() {
   const [issuerAddress, setIssuerAddress] = useState("");
   const [clientName, setClientName] = useState("Kestrel Labs Pte. Ltd.");
   const [clientEmail, setClientEmail] = useState("ap@kestrellabs.sg");
-  const dueDate = "2026-12-30";
+  const dueDate = DEFAULT_DUE_DATE;
   const [asset, setAsset] = useState<"USDC" | "XLM">("USDC");
   const [lineItems, setLineItems] = useState<LineItemInput[]>([
     { description: "Full-Stack Design System & Frontend MVP", quantity: "1", unitPrice: "2000" },
@@ -158,6 +159,7 @@ export default function CreateInvoice() {
         issuerAddress: freelancer,
         clientName,
         asset,
+        dueDate,
         lineItems,
         splits,
       });
@@ -216,7 +218,7 @@ export default function CreateInvoice() {
             <div className="card-head"><h2>1. Client & Invoice Details</h2></div>
             <div className="form-grid">
               <label className="field">Invoice Number<input className="mono" readOnly value={invoiceId} /></label>
-              <label className="field">Due Date<input value={formatDate(`${dueDate}T12:00:00`)} readOnly /></label>
+              <label className="field">Due Date<input value={formatDate(dueDate)} readOnly /></label>
               <label className="field">Client Name<input value={clientName} onChange={(e) => setClientName(e.target.value)} /></label>
               <label className="field">Client Email<input value={clientEmail} onChange={(e) => setClientEmail(e.target.value)} placeholder="ap@company.com" /></label>
             </div>

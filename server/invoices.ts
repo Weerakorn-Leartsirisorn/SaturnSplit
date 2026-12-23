@@ -1,4 +1,5 @@
 import { sql } from "./db.js";
+import { serializeDateOnly } from "../shared/dates.js";
 import type { AssetCode, CanonicalLineItem, CanonicalSplit, InvoiceRecord, InvoiceStatus } from "../shared/types.js";
 
 interface InvoiceRow {
@@ -18,6 +19,7 @@ interface InvoiceRow {
   ledger: string | number | null;
   paid_at: string | Date | null;
   created_at: string | Date;
+  due_date: string | Date | null;
 }
 
 function asIso(value: string | Date | null): string | null {
@@ -43,6 +45,7 @@ function mapRow(row: InvoiceRow): InvoiceRecord {
     ledger: row.ledger === null ? null : Number(row.ledger),
     paidAt: asIso(row.paid_at),
     createdAt: asIso(row.created_at) ?? new Date().toISOString(),
+    dueDate: serializeDateOnly(row.due_date),
   };
 }
 
@@ -50,8 +53,8 @@ export async function insertInvoice(invoice: InvoiceRecord): Promise<InvoiceReco
   await sql(
     `insert into invoices (
       id, client_name, issuer_name, issuer_address, asset_code, asset_issuer,
-      line_items, splits, total, memo_hash, canonical_json, status, created_at
-    ) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13)`,
+      line_items, splits, total, memo_hash, canonical_json, status, created_at, due_date
+    ) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14)`,
     [
       invoice.id,
       invoice.clientName,
@@ -66,6 +69,7 @@ export async function insertInvoice(invoice: InvoiceRecord): Promise<InvoiceReco
       invoice.canonicalJson,
       invoice.status,
       invoice.createdAt,
+      invoice.dueDate,
     ],
   );
   return invoice;

@@ -29,6 +29,7 @@ export function createInvoice(payload: {
   issuerAddress: string;
   clientName: string;
   asset: string;
+  dueDate?: string;
   lineItems: LineItemInput[];
   splits: SplitInput[];
 }) {

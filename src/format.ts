@@ -1,3 +1,5 @@
+import { isDateOnly } from "../shared/dates";
+
 export const SPLIT_COLORS = ["#4F46E5", "#0D9488", "#D97706", "#7C3AED", "#0284C7"];
 
 export function splitColor(index: number): string {
@@ -18,6 +20,15 @@ export function formatAmount(amount: string, asset: string): string {
 }
 
 export function formatDate(iso: string): string {
+  if (isDateOnly(iso)) {
+    const [year, month, day] = iso.split("-").map(Number);
+    return new Date(Date.UTC(year, month - 1, day)).toLocaleDateString("en-US", {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+      timeZone: "UTC",
+    });
+  }
   return new Date(iso).toLocaleDateString("en-US", {
     month: "short",
     day: "numeric",
@@ -47,10 +58,4 @@ export function nextInvoiceNumber(existingIds: string[]): string {
     if (match) max = Math.max(max, Number(match[1]));
   }
   return `INV-${year}-${String(max + 1).padStart(4, "0")}`;
-}
-
-export function addDays(iso: string, days: number): string {
-  const date = new Date(iso);
-  date.setDate(date.getDate() + days);
-  return date.toISOString();
 }
