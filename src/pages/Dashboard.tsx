@@ -6,6 +6,7 @@ import StatusBadge from "../components/StatusBadge";
 import Toast from "../components/Toast";
 import TxHashLink from "../components/TxHashLink";
 import { segmentsFromSplits } from "../components/SplitBar";
+import { DEFAULT_DUE_DATE } from "../../shared/dates";
 import { formatAmount, formatDate, nextInvoiceNumber } from "../format";
 import type { InvoiceRecord } from "../../shared/types";
 
@@ -76,6 +77,7 @@ export default function Dashboard() {
         issuerAddress: wallets.freelancer,
         clientName: "Kestrel Labs Pte. Ltd.",
         asset: "USDC",
+        dueDate: DEFAULT_DUE_DATE,
         lineItems: [
           { description: "Full-Stack Design System & Frontend MVP", quantity: "1", unitPrice: "2000" },
           { description: "Stellar Horizon Multi-Op Integration & QA", quantity: "1", unitPrice: "500" },

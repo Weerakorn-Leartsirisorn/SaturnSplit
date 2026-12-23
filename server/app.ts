@@ -1,6 +1,7 @@
 import { Hono } from "hono";
 import { cors } from "hono/cors";
 import { hashCanonicalInvoice } from "../shared/canonical.js";
+import { normalizeDueDate } from "../shared/dates.js";
 import { buildCanonicalInvoice } from "../shared/validate.js";
 import { buildAtomicSplitTransaction } from "../shared/tx.js";
 import { verifyReceiptAgainstHorizon } from "../shared/verify.js";
@@ -50,6 +51,7 @@ app.post("/api/invoices", async (c) => {
       issuerAddress?: string;
       clientName?: string;
       asset?: string;
+      dueDate?: string;
       lineItems?: LineItemInput[];
       splits?: SplitInput[];
     };
@@ -57,6 +59,7 @@ app.post("/api/invoices", async (c) => {
     const invoiceId = /^(inv_[a-z0-9]{8,32}|INV-\d{4}-\d{4})$/.test(requestedId)
       ? requestedId
       : `inv_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`;
+    const dueDate = normalizeDueDate(body.dueDate);
     const canonical = buildCanonicalInvoice({
       invoiceId,
       issuerName: body.issuerName ?? "",
@@ -88,6 +91,7 @@ app.post("/api/invoices", async (c) => {
       ledger: null,
       paidAt: null,
       createdAt: new Date().toISOString(),
+      dueDate,
     });
     return c.json({ invoice: record }, 201);
   } catch (error) {

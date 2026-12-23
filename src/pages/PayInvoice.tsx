@@ -7,7 +7,7 @@ import SplitBar, { segmentsFromSplits } from "../components/SplitBar";
 import StatusBadge from "../components/StatusBadge";
 import TxHashLink from "../components/TxHashLink";
 import WalletPayActions from "../components/WalletPayActions";
-import { addDays, formatAmount, formatDate, splitColor, truncateKey } from "../format";
+import { formatAmount, formatDate, splitColor, truncateKey } from "../format";
 import type { InvoiceRecord } from "../../shared/types";
 import {
   connectBrowserWallet,
@@ -102,7 +102,7 @@ export default function PayInvoice() {
           </div>
           <h1 style={{ fontSize: 22, marginTop: 8 }}>{invoice.issuerName} → {invoice.clientName}</h1>
           <p className="caption">
-            Issued {formatDate(invoice.createdAt)} · Due {formatDate(addDays(invoice.createdAt, 7))} · Issuer {truncateKey(invoice.issuerAddress, 4, 4)}
+            Issued {formatDate(invoice.createdAt)} · Due {formatDate(invoice.dueDate)} · Issuer {truncateKey(invoice.issuerAddress, 4, 4)}
           </p>
         </div>
         <div>
