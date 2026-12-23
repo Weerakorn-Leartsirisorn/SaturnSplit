@@ -16,7 +16,7 @@
 **One invoice. One click. One atomic Stellar transaction.**  
 Split cross-border **USDC** or **XLM** payouts simultaneously across freelancers, subcontractors, and tax reserves — with a deterministic SHA-256 `MEMO_HASH` stamped on-chain for instant, tamper-proof auditing.
 
-[Live Demo (once published)](https://saturnsplit-9f20.apps.grok.bot) · [Judge 3-Minute Walkthrough](#quick-judge-testnet-walkthrough-3-minutes) · [On-Chain Testnet Proofs](#verifiable-testnet-proofs) · [API Reference](#api-endpoints)
+[Live Demo](https://saturn-split.vercel.app) · [Judge 3-Minute Walkthrough](#quick-judge-testnet-walkthrough-3-minutes) · [On-Chain Testnet Proofs](#verifiable-testnet-proofs) · [API Reference](#api-endpoints)
 
 </div>
 
@@ -108,7 +108,7 @@ sequenceDiagram
 No browser wallet extension or pre-funded Testnet account is required to test the full live flow:
 
 1. **Create a 70/20/10 Split Invoice (`/create`):**
-   - Open the app ([Live Demo](https://saturnsplit-9f20.apps.grok.bot) once published, or `http://127.0.0.1:5173` locally) and click **Create Invoice**.
+   - Open the app ([Live Demo](https://saturn-split.vercel.app), or `http://127.0.0.1:5173` locally) and click **Create Invoice**.
    - Provision three real Friendbot-funded Testnet recipient wallets (`Freelancer 70%`, `Subcontractor 20%`, `Tax Reserve 10%`) directly from the form (choose **XLM** for fastest ~15s Friendbot-only setup, or **USDC** for full trustline + DEX swap demo).
    - Observe the live **SHA-256 `MEMO_HASH`** and exact 7-decimal split breakdown, then click **Create & Generate Pay Link →**.
 2. **Pay Atomically on Stellar Testnet (`/pay/:id`):**
