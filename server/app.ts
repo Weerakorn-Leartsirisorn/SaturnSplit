@@ -1,14 +1,14 @@
 import { Hono } from "hono";
 import { cors } from "hono/cors";
-import { hashCanonicalInvoice } from "../shared/canonical";
-import { buildCanonicalInvoice } from "../shared/validate";
-import { buildAtomicSplitTransaction } from "../shared/tx";
-import { verifyReceiptAgainstHorizon } from "../shared/verify";
-import type { LineItemInput, SplitInput } from "../shared/types";
-import { getInvoice, insertInvoice, listInvoices } from "./invoices";
-import { reconcileInvoiceByHash, reconcilePendingInvoices } from "./reconcile";
-import { clientKey, rateLimit } from "./rate-limit";
-import { assertPayableInvoice, createDemoRecipient, loadSequence } from "./stellar";
+import { hashCanonicalInvoice } from "../shared/canonical.js";
+import { buildCanonicalInvoice } from "../shared/validate.js";
+import { buildAtomicSplitTransaction } from "../shared/tx.js";
+import { verifyReceiptAgainstHorizon } from "../shared/verify.js";
+import type { LineItemInput, SplitInput } from "../shared/types.js";
+import { getInvoice, insertInvoice, listInvoices } from "./invoices.js";
+import { reconcileInvoiceByHash, reconcilePendingInvoices } from "./reconcile.js";
+import { clientKey, rateLimit } from "./rate-limit.js";
+import { assertPayableInvoice, createDemoRecipient, loadSequence } from "./stellar.js";
 
 const app = new Hono();
 

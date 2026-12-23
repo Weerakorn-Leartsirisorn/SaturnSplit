@@ -1,1 +1,1 @@
-export { GET, POST, OPTIONS, default } from "./index";
+export { GET, POST, PUT, PATCH, DELETE, OPTIONS, HEAD, default } from "./index.js";

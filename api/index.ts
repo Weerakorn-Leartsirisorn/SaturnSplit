@@ -1,16 +1,15 @@
-import app from "../server/app";
-import { startWatcher } from "../server/reconcile";
+import app from "../server/app.js";
 
-const globalState = globalThis as unknown as { invoiceSyncWatcher?: boolean };
-if (!globalState.invoiceSyncWatcher) {
-  globalState.invoiceSyncWatcher = true;
-  startWatcher();
-}
+const handler = (request: Request) => app.fetch(request);
 
 export default {
-  fetch: (request: Request) => app.fetch(request),
+  fetch: handler,
 };
 
-export const GET = (request: Request) => app.fetch(request);
-export const POST = (request: Request) => app.fetch(request);
-export const OPTIONS = (request: Request) => app.fetch(request);
+export const GET = handler;
+export const POST = handler;
+export const PUT = handler;
+export const PATCH = handler;
+export const DELETE = handler;
+export const OPTIONS = handler;
+export const HEAD = handler;

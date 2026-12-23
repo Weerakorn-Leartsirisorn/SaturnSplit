@@ -7,9 +7,9 @@ import {
   Operation,
   TransactionBuilder,
 } from "@stellar/stellar-sdk";
-import { FRIENDBOT_URL, HORIZON_URL, USDC_CODE, USDC_ISSUER } from "../shared/constants";
-import { fetchAccount } from "../shared/horizon";
-import type { CanonicalInvoice } from "../shared/types";
+import { FRIENDBOT_URL, HORIZON_URL, USDC_CODE, USDC_ISSUER } from "../shared/constants.js";
+import { fetchAccount } from "../shared/horizon.js";
+import type { CanonicalInvoice } from "../shared/types.js";
 
 export const horizon = new Horizon.Server(HORIZON_URL);
 const usdc = new Asset(USDC_CODE, USDC_ISSUER);

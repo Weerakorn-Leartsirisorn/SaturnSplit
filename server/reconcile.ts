@@ -1,13 +1,13 @@
-import { normalizeAmount } from "../shared/amounts";
+import { normalizeAmount } from "../shared/amounts.js";
 import {
   fetchHorizonOperations,
   fetchHorizonTransaction,
   memoHexFromTransaction,
   paymentOpsFromHorizon,
-} from "../shared/horizon";
-import type { InvoiceRecord } from "../shared/types";
-import { getInvoice, listPendingInvoices, markInvoicePaid } from "./invoices";
-import { horizon } from "./stellar";
+} from "../shared/horizon.js";
+import type { InvoiceRecord } from "../shared/types.js";
+import { getInvoice, listPendingInvoices, markInvoicePaid } from "./invoices.js";
+import { horizon } from "./stellar.js";
 
 export async function invoiceMatchesTransaction(
   invoice: InvoiceRecord,

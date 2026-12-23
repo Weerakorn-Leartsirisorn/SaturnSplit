@@ -1,5 +1,5 @@
-import { sql } from "./db";
-import type { AssetCode, CanonicalLineItem, CanonicalSplit, InvoiceRecord, InvoiceStatus } from "../shared/types";
+import { sql } from "./db.js";
+import type { AssetCode, CanonicalLineItem, CanonicalSplit, InvoiceRecord, InvoiceStatus } from "../shared/types.js";
 
 interface InvoiceRow {
   id: string;

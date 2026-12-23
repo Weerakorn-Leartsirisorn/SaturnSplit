@@ -7,9 +7,9 @@ import {
   Operation,
   TransactionBuilder,
 } from "@stellar/stellar-sdk";
-import { NETWORK_PASSPHRASE } from "./constants";
-import { hexToBytes } from "./canonical";
-import type { CanonicalInvoice } from "./types";
+import { NETWORK_PASSPHRASE } from "./constants.js";
+import { hexToBytes } from "./canonical.js";
+import type { CanonicalInvoice } from "./types.js";
 
 export function stellarAsset(invoice: CanonicalInvoice): Asset {
   if (invoice.asset.code === "XLM") {
