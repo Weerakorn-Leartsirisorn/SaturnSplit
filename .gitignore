@@ -1,0 +1,13 @@
+node_modules
+dist
+dist-server
+.pglite
+.pglite.corrupt-*
+data
+*.sqlite
+*.sqlite-journal
+.env
+.env.*
+.DS_Store
+coverage
+public/__cursor/assets

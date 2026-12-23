@@ -1,0 +1,10 @@
+export const HORIZON_URL = "https://horizon-testnet.stellar.org";
+export const FRIENDBOT_URL = "https://friendbot.stellar.org";
+export const NETWORK_PASSPHRASE = "Test SDF Network ; September 2015";
+export const STELLAR_EXPERT_TX = "https://stellar.expert/explorer/testnet/tx";
+export const USDC_CODE = "USDC";
+export const USDC_ISSUER = "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5";
+export const STROOPS_PER_UNIT = 10_000_000n;
+export const CANONICAL_VERSION = 1;
+export const MAX_LINE_ITEMS = 20;
+export const MAX_SPLITS = 8;
